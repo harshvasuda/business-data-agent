@@ -7,7 +7,7 @@ import plotly.express as px
 st.set_page_config(page_title="AI Strategic Business Data Agent", page_icon="📊", layout="wide")
 
 st.title("📊 Strategic Business Data AI Agent")
-st.caption("Powered by Google Gemini Flash & BigQuery Business Intelligence Engine")
+st.caption("Powered by Google Gemini 3.6 Flash & BigQuery Business Intelligence Engine")
 
 api_key = st.secrets.get("GEMINI_API_KEY", "")
 
@@ -42,7 +42,7 @@ st.plotly_chart(fig, use_container_width=True)
 st.markdown("---")
 st.subheader("💬 Ask AI Agent for Strategic Decisions")
 
-default_prompt = "We have budget for 3 coffee trucks. We want to find the best city bike stations to place our coffee trucks based on traffic."
+default_prompt = "We want to launch a 24/7 grab-and-go snack kiosk at the top 2 busiest stations. Based on both morning and evening footfall, which 2 stations should we prioritize, and what should our staffing strategy be?"
 user_query = st.text_area("Business Query:", value=default_prompt, height=100)
 
 if st.button("🚀 Generate Strategic Business Decision", type="primary"):
@@ -50,7 +50,7 @@ if st.button("🚀 Generate Strategic Business Decision", type="primary"):
         st.error("API Key missing! Please set GEMINI_API_KEY in Streamlit Secrets.")
     else:
         with st.spinner("AI Data Agent querying schema and analyzing footfall patterns..."):
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={api_key}"
             headers = {"Content-Type": "application/json"}
             
             system_prompt = f"""
@@ -59,10 +59,10 @@ if st.button("🚀 Generate Strategic Business Decision", type="primary"):
             {df.to_string(index=False)}
             
             Based on the data, provide a structured executive business decision:
-            1. Recommend the Top 3 locations with justification.
-            2. Best operational hours (Morning rush vs Evening rush).
-            3. Projected ROI and Footfall strategy.
-            Format with clean Markdown, bullet points, and actionable conclusions.
+            1. Recommend the optimal locations with strong justification based on volume.
+            2. Operational and shift staffing strategy (Morning rush vs Evening rush peak differences).
+            3. Projected business growth and actionable conclusions.
+            Format with clean Markdown, bullet points, and clear executive summary.
             """
             
             payload = {
